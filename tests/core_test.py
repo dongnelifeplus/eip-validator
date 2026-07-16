@@ -19,12 +19,15 @@ def test_bootstrap():
 def test_validate():
     registry = RuleRegistry()
     engine = ValidatorEngine(registry)
+
     context = ValidationContext(
         data={},
         source="test",
         object_kind="sample"
     )
+
     result = engine.validate(context)
+
     assert result["status"] == "SUCCESS"
 
 def test_engine_executes_rule():
@@ -39,6 +42,10 @@ def test_engine_executes_rule():
     result = engine.validate(context)
 
     assert result["status"] == "SUCCESS"
-    assert result["rules"] == 1
-    assert len(result["results"]) == 1
+    assert result["rules"] == 2
+    assert len(result["results"]) == 2
+
     assert result["results"][0]["status"] == "PASS"
+    assert result["results"][1]["status"] == "FAIL"
+
+    assert "missing" in result["results"][1]
