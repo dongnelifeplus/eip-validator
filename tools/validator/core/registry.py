@@ -7,3 +7,6 @@ class RuleRegistry:
 
     def get_rules(self):
         return self.rules
+
+    def count(self):
+        return len(self.rules)

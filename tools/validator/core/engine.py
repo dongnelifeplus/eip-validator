@@ -6,8 +6,14 @@ class ValidatorEngine:
         self.registry = registry
 
     def validate(self, context: ValidationContext):
+        results = []
+
+        for rule in self.registry.get_rules():
+            results.append(rule.validate(context))
+
         return {
             "status": "SUCCESS",
             "engine": "READY",
-            "rules": len(self.registry.get_rules())
+            "rules": self.registry.count(),
+            "results": results
         }

@@ -26,3 +26,19 @@ def test_validate():
     )
     result = engine.validate(context)
     assert result["status"] == "SUCCESS"
+
+def test_engine_executes_rule():
+    engine = bootstrap()
+
+    context = ValidationContext(
+        data={},
+        source="test",
+        object_kind="sample"
+    )
+
+    result = engine.validate(context)
+
+    assert result["status"] == "SUCCESS"
+    assert result["rules"] == 1
+    assert len(result["results"]) == 1
+    assert result["results"][0]["status"] == "PASS"
