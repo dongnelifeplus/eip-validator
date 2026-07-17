@@ -2,16 +2,16 @@ from tools.validator.core.result import ValidationResult
 from tools.validator.core.severity import Severity
 
 
-def test_result_to_dict():
+def test_validation_result():
 
-    r = ValidationResult(
-        rule="Demo",
+    result = ValidationResult(
+        rule="DemoRule",
         status="PASS",
         severity=Severity.INFO,
     )
 
-    d = r.to_dict()
+    d = result.to_dict()
 
-    assert d["rule"] == "Demo"
+    assert d["rule"] == "DemoRule"
     assert d["status"] == "PASS"
     assert d["severity"] == "INFO"
