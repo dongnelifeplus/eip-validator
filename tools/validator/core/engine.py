@@ -1,6 +1,8 @@
 from .registry import RuleRegistry
 from .context import ValidationContext
 from .yaml_loader import YamlLoader
+from .result import ValidationResult
+
 
 class ValidatorEngine:
     def __init__(self, registry: RuleRegistry):
@@ -10,13 +12,18 @@ class ValidatorEngine:
         results = []
 
         for rule in self.registry.get_rules():
-            results.append(rule.validate(context))
+            result = rule.validate(context)
+
+            if isinstance(result, ValidationResult):
+                results.append(result.to_dict())
+            else:
+                results.append(result)
 
         return {
             "status": "SUCCESS",
             "engine": "READY",
             "rules": self.registry.count(),
-            "results": results
+            "results": results,
         }
 
     def validate_file(self, path):
@@ -25,7 +32,7 @@ class ValidatorEngine:
         context = ValidationContext(
             data=data,
             source=str(path),
-            object_kind=data.get("kind", "")
+            object_kind=data.get("kind", ""),
         )
 
         return self.validate(context)
