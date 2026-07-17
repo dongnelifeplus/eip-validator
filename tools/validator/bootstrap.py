@@ -1,18 +1,14 @@
 from .core.registry import RuleRegistry
 from .core.engine import ValidatorEngine
-
-from .rules.always_pass import AlwaysPassRule
-from .rules.required_fields import RequiredFieldsRule
-
+from .rule_loader import load_builtin_rules
 
 def bootstrap():
+
     registry = RuleRegistry()
 
-    registry.register(AlwaysPassRule())
-    registry.register(RequiredFieldsRule())
+    load_builtin_rules(registry)
 
     return ValidatorEngine(registry)
-
 
 if __name__ == "__main__":
     print(bootstrap())

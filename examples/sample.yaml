@@ -1,0 +1,8 @@
+id: demo-001
+kind: Example
+version: "1.0.0"
+status: Active
+
+metadata:
+  createdAt: "2026-07-18T00:00:00Z"
+  updatedAt: "2026-07-18T00:00:00Z"

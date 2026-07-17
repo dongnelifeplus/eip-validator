@@ -1,0 +1,24 @@
+CORE-001:
+  severity: ERROR
+  title: Missing Required Field
+  description: Required field does not exist.
+
+CORE-002:
+  severity: ERROR
+  title: Invalid Version
+  description: Version format is invalid.
+
+CORE-003:
+  severity: ERROR
+  title: Invalid Status
+  description: Status value is invalid.
+
+CORE-004:
+  severity: WARNING
+  title: Deprecated Object
+  description: Object is deprecated.
+
+CORE-005:
+  severity: INFO
+  title: Validation Completed
+  description: Validation finished successfully.
