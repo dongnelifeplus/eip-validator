@@ -1,20 +1,29 @@
-from tools.validator.rules.always_pass import AlwaysPassRule
-from tools.validator.rules.required_fields import RequiredFieldsRule
-from tools.validator.rules.version_rule import VersionRule
-from tools.validator.rules.status_rule import StatusRule
-from tools.validator.rules.metadata_rule import MetadataRule
-from tools.validator.rules.timestamp_rule import TimestampRule
+import importlib
+import inspect
+import pkgutil
 
-BUILTIN_RULES = [
-    AlwaysPassRule,
-    RequiredFieldsRule,
-    VersionRule,
-    StatusRule,
-    MetadataRule,
-    TimestampRule,
-]
+from tools.validator.rules.base_rule import BaseRule
+import tools.validator.rules as rules_pkg
+
 
 def load_builtin_rules(registry):
 
-    for rule in BUILTIN_RULES:
-        registry.register(rule())
+    for _, module_name, _ in pkgutil.iter_modules(rules_pkg.__path__):
+
+        if module_name.startswith("__"):
+            continue
+
+        if module_name == "base_rule":
+            continue
+
+        module = importlib.import_module(
+            f"tools.validator.rules.{module_name}"
+        )
+
+        for _, cls in inspect.getmembers(module, inspect.isclass):
+
+            if cls is BaseRule:
+                continue
+
+            if issubclass(cls, BaseRule):
+                registry.register(cls())
